@@ -50,7 +50,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" />
     <link rel="stylesheet" href="/assets/landing.css" />
-  </head>
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1154954690598547');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1154954690598547&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
   <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C2N9PTM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -803,5 +820,35 @@
     </section>
 
     <script src="/assets/landing.js" defer></script>
-  </body>
+  <script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var ref = p.get('utm_content') || p.get('utm_source');
+
+  // Append the ad reference to the WhatsApp pre-filled message
+  if (ref) {
+    document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"]').forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        var t = u.searchParams.get('text') || 'Hi, I need guidance';
+        u.searchParams.set('text', t + ' (Ref: ' + ref + ')');
+        a.href = u.toString();
+      } catch (e) {}
+    });
+  }
+
+  // Fire Meta "Contact" event on WhatsApp / Call clicks
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a || typeof fbq !== 'function') return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) {
+      fbq('track', 'Contact', { content_name: 'WhatsApp' });
+    } else if (h.indexOf('tel:') === 0) {
+      fbq('track', 'Contact', { content_name: 'Call' });
+    }
+  });
+})();
+</script>
+</body>
 </html>

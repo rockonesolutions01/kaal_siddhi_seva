@@ -1,0 +1,53 @@
+# Kaal Siddhi Seva — Apache/Hostinger config for a Vite SPA
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Serve real files/directories directly (robots.txt, sitemap.xml, /assets, /images)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Clean URL -> prerendered static HTML (internal rewrite, no redirect).
+  # e.g. /about -> /about.html, /puja/mahakal-puja -> /puja/mahakal-puja.html
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # SPA fallback for non-prerendered app pages and 404s.
+  RewriteRule ^ app.html [L]
+</IfModule>
+
+# Keep paid-campaign landing pages out of the search index (crawlable, but noindex).
+# The prerendered landing HTML also contains a robots meta tag.
+<IfModule mod_headers.c>
+  SetEnvIf Request_URI "^/(love-problem-solution-from-aalim|love-problem-solution|love-marriage-astrologer|relationship-problem-astrologer)(/|$)" NOINDEX
+  Header set X-Robots-Tag "noindex, follow" env=NOINDEX
+</IfModule>
+
+# Correct MIME types
+<IfModule mod_mime.c>
+  AddType application/xml .xml
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
+# Gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# Cache policy — hashed asset filenames can cache for a year; HTML must revalidate
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

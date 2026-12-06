@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.__kssTrackingConsent = null;
+      try {
+        window.__kssTrackingConsent = window.localStorage.getItem('kss-tracking-consent');
+      } catch (_) { /* Storage can be disabled by the browser. */ }
+      var kssConsent = window.__kssTrackingConsent === 'accepted' ? 'granted' : 'denied';
+      window.gtag('consent', 'default', {
+        ad_storage: kssConsent, ad_user_data: kssConsent,
+        ad_personalization: kssConsent, analytics_storage: kssConsent,
+        wait_for_update: 500
+      });
+      window.__kssUpdateTrackingConsent = function (choice) {
+        window.__kssTrackingConsent = choice;
+        var state = choice === 'accepted' ? 'granted' : 'denied';
+        window.gtag('consent', 'update', {
+          ad_storage: state, ad_user_data: state,
+          ad_personalization: state, analytics_storage: state
+        });
+        window.dataLayer.push({ event: 'kss_consent_update', tracking_consent: choice });
+      };
+      if (new URLSearchParams(window.location.search).get('gclid')) {
+        try { window.sessionStorage.setItem('src', 'G1'); } catch (_) { /* Storage can be disabled. */ }
+      }
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5C2N9PTM');</script>
+    <!-- End Google Tag Manager -->
+    <script>
+      if (/^\/(love-problem-solution|love-marriage-astrologer|relationship-problem-astrologer)\/?$/.test(window.location.pathname)) {
+        document.documentElement.classList.add('kss-hindu-boot');
+      }
+    </script>
+    <style>html.kss-hindu-boot, html.kss-hindu-boot body { background: #050302; }</style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6f1729" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- ssg:head — per-route meta is injected between the markers by scripts/prerender.mjs.
+         The defaults below serve the homepage and the client-rendered (non-prerendered) fallback. -->
+    <!--ssg:head-->
+    <title>Kaal Siddhi Seva | Spiritual Guidance, Kundli & Puja Booking</title>
+    <meta name="description" content="A modern spiritual guidance platform for AI Pandit Ji consultation, Kundli, Puja booking, reports, remedies, and saved spiritual journeys." />
+    <link rel="canonical" href="https://kaalsiddhiseva.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kaal Siddhi Seva" />
+    <meta property="og:title" content="Kaal Siddhi Seva | Spiritual Guidance, Kundli & Puja Booking" />
+    <meta property="og:description" content="A modern spiritual guidance platform for AI Pandit Ji consultation, Kundli, Puja booking, reports, remedies, and saved spiritual journeys." />
+    <meta property="og:url" content="https://kaalsiddhiseva.com/" />
+    <meta property="og:image" content="https://kaalsiddhiseva.com/images/hero-spiritual.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kaal Siddhi Seva | Spiritual Guidance, Kundli & Puja Booking" />
+    <meta name="twitter:description" content="A modern spiritual guidance platform for AI Pandit Ji consultation, Kundli, Puja booking, reports, remedies, and saved spiritual journeys." />
+    <meta name="twitter:image" content="https://kaalsiddhiseva.com/images/hero-spiritual.webp" />
+    <!--/ssg:head-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@500;600&amp;family=Playfair+Display:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" />
+    <script type="module" crossorigin src="/assets/main-MvpzHz3Z.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/styles-D8uzh5BV.js">
+    <link rel="modulepreload" crossorigin href="/assets/HinduFooter-CO-vOeHj.js">
+    <link rel="modulepreload" crossorigin href="/assets/campaign-n_IvAv1D.js">
+    <link rel="stylesheet" crossorigin href="/assets/styles-Cw2AWIwA.css">
+    <link rel="stylesheet" crossorigin href="/assets/campaign-DXDH6-qv.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-J0vuZZhH.css">
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C2N9PTM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root"></div>
+  </body>
+</html>
